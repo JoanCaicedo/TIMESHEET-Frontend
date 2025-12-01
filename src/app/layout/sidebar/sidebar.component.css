@@ -1,0 +1,119 @@
+
+/* ================== SIDEBAR ================== */
+.sidebar {
+    width: 220px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: #fafafa;
+    border-right: 1px solid #ddd;
+    padding-top: 20px;
+    z-index: 1050;
+    overflow-y: auto;
+}
+
+    .sidebar img.logo {
+        position: relative;
+        z-index: 1070;
+        width: 200px;
+        display: block;
+        margin: -10px auto 20px;
+    }
+
+.sidebar-info {
+    color: #444;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 0 15px 10px;
+    border-bottom: 1px solid #ddd;
+    margin: 60px 0 20px;
+}
+
+.sidebar-info strong {
+  color: #6800FF; 
+}
+
+    .sidebar-info p {
+        margin: 4px 0;
+    }
+
+.sidebar .nav-link {
+    color: #333;
+    font-size: 14px;
+    padding: 10px 20px;
+    display: block;
+    text-decoration: none;
+    background-color: transparent;
+    border-bottom: 3px solid transparent;
+    transition: color 0.3s ease;
+}
+
+    .sidebar .nav-link:hover {
+        color: #6800FF;
+        background-color: transparent;
+    }
+
+    .sidebar .nav-link.active {
+        color: #6800FF;
+        font-weight: 700;
+        border-bottom: 3px solid #6800FF;
+    }
+
+.sidebar-separator {
+    border: none;
+    border-top: 1px solid #d3d3d3;
+    margin: 20px 0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    opacity: 1;
+}
+
+.sidebar .submenu {
+    display: none;
+    padding-left: 20px;
+}
+
+    .sidebar .submenu .nav-link {
+        font-size: 13px;
+        padding: 8px 20px;
+    }
+
+    .sidebar .submenu.show {
+        display: block;
+    }
+
+/* ================== TOP NAVBAR ================== */
+.top-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background-color: #fafafa;
+    color: #333;
+    font-weight: 600;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    padding: 10px 20px;
+    gap: 12px;
+    z-index: 1060;
+    border-right: 1px solid #ddd;
+}
+
+    .top-navbar strong {
+        color: #333;
+    }
+
+    .top-navbar .navbar-info {
+        font-weight: 500;
+        font-size: 14px;
+        color: #666;
+        white-space: nowrap;
+    }
+
+/* ================== MAIN CONTENT ================== */
+.main {
+    margin-left: 240px;
+    padding: 90px 30px 30px 30px;
+}

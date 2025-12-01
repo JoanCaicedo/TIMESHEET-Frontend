@@ -1,0 +1,292 @@
+
+/* ================== GENERAL ================== */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    background-color: #f4f4f4;
+}
+
+h5 strong {
+  color: #6800FF; /* Morado Bootstrap */
+}
+
+h6 strong {
+  color: #6800FF; /* Morado Bootstrap */
+}
+
+.text-right {
+    text-align: right;
+}
+
+/* ================== SIDEBAR ================== */
+.sidebar {
+    width: 220px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: #fafafa;
+    border-right: 1px solid #ddd;
+    padding-top: 20px;
+    z-index: 1050;
+    overflow-y: auto;
+}
+
+    .sidebar img.logo {
+        position: relative;
+        z-index: 1070;
+        width: 200px;
+        display: block;
+        margin: -10px auto 20px;
+    }
+
+.sidebar-info {
+    color: #444;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 0 15px 10px;
+    border-bottom: 1px solid #ddd;
+    margin: 60px 0 20px;
+}
+
+.sidebar-info strong {
+  color: #6800FF; 
+}
+
+    .sidebar-info p {
+        margin: 4px 0;
+    }
+
+.sidebar .nav-link {
+    color: #333;
+    font-size: 14px;
+    padding: 10px 20px;
+    display: block;
+    text-decoration: none;
+    background-color: transparent;
+    border-bottom: 3px solid transparent;
+    transition: color 0.3s ease;
+}
+
+    .sidebar .nav-link:hover {
+        color: #6800FF;
+        background-color: transparent;
+    }
+
+    .sidebar .nav-link.active {
+        color: #6800FF;
+        font-weight: 700;
+        border-bottom: 3px solid #6800FF;
+    }
+
+.sidebar-separator {
+    border: none;
+    border-top: 1px solid #d3d3d3;
+    margin: 20px 0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    opacity: 1;
+}
+
+.sidebar .submenu {
+    display: none;
+    padding-left: 20px;
+}
+
+    .sidebar .submenu .nav-link {
+        font-size: 13px;
+        padding: 8px 20px;
+    }
+
+    .sidebar .submenu.show {
+        display: block;
+    }
+
+/* ================== TOP NAVBAR ================== */
+.top-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background-color: #fafafa;
+    color: #333;
+    font-weight: 600;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    padding: 10px 20px;
+    gap: 12px;
+    z-index: 1060;
+    border-right: 1px solid #ddd;
+}
+
+    .top-navbar strong {
+        color: #333;
+    }
+
+    .top-navbar .navbar-info {
+        font-weight: 500;
+        font-size: 14px;
+        color: #666;
+        white-space: nowrap;
+    }
+
+/* ================== MAIN CONTENT ================== */
+.main {
+    margin-left: 240px;
+    padding: 90px 30px 30px 30px;
+}
+
+
+.filtro-reportes {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table, th, td {
+  border: 1px solid #ccc;
+}
+
+th, td {
+  padding: 5px;
+  text-align: left;
+}
+
+/* ================== OTROS ================== */
+
+.salir-link {
+    color: #6800FF !important;
+    font-weight: bold;
+    text-decoration: none;
+    transition: none;
+}
+
+    .salir-link:hover {
+        color: #ff00ac !important;
+        background-color: transparent !important;
+    }
+
+strong[data-key] {
+    color: #6800FF;
+    font-weight: 700;
+}
+/* ===== Layout vars para mantener todo alineado ===== */
+:root{
+  --topbar-h: 60px;   /* debe coincidir con .top-navbar height */
+  --sidebar-w: 220px; /* debe coincidir con .sidebar width */
+}
+
+/* Top navbar ya está fixed; mantenemos su z-index arriba de todo */
+.top-navbar {
+  height: var(--topbar-h);
+  z-index: 1060;            /* > sidebar y overlays básicos */
+  box-shadow: 0 1px 0 #ddd; /* sutil división visual */
+}
+
+/* Sidebar: arranca debajo del navbar y ocupa el alto restante */
+.sidebar {
+  top: var(--topbar-h);                   /* antes: 0 */
+  height: calc(100vh - var(--topbar-h));  /* antes: 100vh */
+  z-index: 1050;                          /* por debajo del navbar */
+  border-right: 1px solid #ddd;
+}
+
+/* Contenido principal: deja espacio al topbar y a la sidebar */
+.main {
+  margin-left: calc(var(--sidebar-w) + 20px);   /* un pelín más de aire */
+  padding: calc(var(--topbar-h) + 20px) 30px 30px 10px;
+  /*        ^^^ deja claro que el contenido nunca quede bajo el navbar */
+}
+
+/* Si prefieres mantener margin-left: 240px, puedes: margin-left: var(--sidebar-w); */
+
+/* Dropdown del selector de idioma: un poco de separación del borde del navbar */
+.top-navbar .dropdown-menu {
+  margin-top: 6px;
+}
+
+/* Tabla con encabezado siempre visible al hacer scroll dentro de main (opcional) */
+.main table thead th {
+  position: sticky;
+  top: 0;          /* se pega al tope del contenedor con scroll */
+  background: #fff;
+  z-index: 1;
+}
+
+/* Angular Material overlays (mat-select) por encima del navbar */
+.cdk-overlay-container {
+  z-index: 1200 !important; /* navbar=1060; nos aseguramos estar por encima */
+}
+
+/* (Opcional) Modal por encima de overlays de Material si lo necesitas */
+.modal,
+.modal-backdrop {
+  z-index: 1300 !important;
+}
+
+/* Ajuste fino para la imagen del logo del top bar si hace falta */
+.top-navbar .logo {
+  height: 36px;
+  width: auto;
+}
+
+/* En pantallas angostas, dale respiro al contenido */
+@media (max-width: 992px) {
+  .main {
+    margin-left: 0;
+    padding: calc(var(--topbar-h) + 10px) 12px 16px 12px;
+  }
+  .sidebar {
+    width: 100%;
+    left: 0;
+    right: 0;
+    /* Si quieres que la sidebar sea off-canvas móvil, aquí podrías ocultarla y mostrar toggler */
+  }
+}
+/* === Revertimos layout para que todo se vea como antes === */
+.sidebar {
+  top: 0;                 /* volver a arrancar desde 0 */
+  height: 100vh;          /* ocupar toda la altura como antes */
+}
+
+.main {
+  margin-left: 240px;                   /* como lo tenías */
+  padding: 90px 30px 30px 30px;         /* como lo tenías: evita que tape el navbar */
+}
+
+/* Quitar cualquier sticky que empuje/pegue encabezados de la tabla */
+.main table thead th {
+  position: static;
+}
+
+/* === Modal correctamente centrado y por encima del navbar === */
+/* Bootstrap ya centra con .modal-dialog-centered, 
+   pero reforzamos por si hay overrides de terceros */
+.modal-dialog-centered {
+  display: flex;
+  align-items: center;
+  min-height: calc(100% - 2rem); /* deja un poco de respiro en top/bottom */
+}
+
+/* Asegurar z-index correcto: modal/backdrop sobre el navbar */
+.top-navbar { z-index: 1060; }
+.modal-backdrop { z-index: 1070 !important; }
+.modal { z-index: 1080 !important; }
+
+/* En algunos temas, el scroll del body puede ‘empujar’ el modal arriba;
+   esto lo neutraliza garantizando que el contenedor del modal use flex */
+.modal.show {
+  display: block;
+}
+
+/* === Angular Material select (para que sus paneles no queden detrás) === */
+.cdk-overlay-container {
+  z-index: 1200 !important;
+}

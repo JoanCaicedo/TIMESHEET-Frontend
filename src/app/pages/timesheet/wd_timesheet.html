@@ -1,0 +1,597 @@
+<!-- timesheet.html -->
+<!--nav class="top-navbar d-flex justify-content-between align-items-center">
+  <img src="assets/images/qintess-logo.png" class="logo" alt="Logo Qintess" />
+
+  <div class="dropdown">
+    <button class="btn btn-light dropdown-toggle d-flex align-items-center" type="button" id="dropdownIdioma"
+      data-bs-toggle="dropdown" aria-expanded="false" style="gap: 6px;">
+      <img id="flag-icon" [src]="'https://flagcdn.com/w20/' + mapIdiomasDisplay[idiomaActual].bandera + '.png'"
+        alt="{{ mapIdiomasDisplay[idiomaActual].codigo }}" />
+      <span id="lang-code">{{ mapIdiomasDisplay[idiomaActual].codigo }}</span>
+    </button>
+
+    <ul class="dropdown-menu dropdown-menu-end">
+      <li>
+        <button type="button" class="dropdown-item" (click)="cambiarIdioma('ES')">
+          <img src="https://flagcdn.com/w20/cr.png" alt="ES" /> {{ textos['ET000000'] || 'Español' }}
+        </button>
+      </li>
+      <li>
+        <button type="button" class="dropdown-item" (click)="cambiarIdioma('EN')">
+          <img src="https://flagcdn.com/w20/us.png" alt="EN" /> {{ textos['ET000000'] || 'Inglés' }}
+        </button>
+      </li>
+      <li>
+        <button type="button" class="dropdown-item" (click)="cambiarIdioma('PT')">
+          <img src="https://flagcdn.com/w20/br.png" alt="PT" /> {{ textos['ET000000'] || 'Portugués' }}
+        </button>
+      </li>
+    </ul>
+  </div>
+</nav-->
+
+<!--div class="sidebar">
+  <div class="sidebar-info mb-3 px-3">
+    <div><strong style="margin: 37px;">Timesheet Web</strong></div>
+    <hr class="sidebar-separator" />
+    <p><strong>{{ textos['ET000023'] || 'Oficina' }}:</strong> {{ oficinaNombre }}</p>
+    <p><strong>{{ textos['ET000042'] || 'Empleado' }}:</strong> {{ empleadoNombre }}</p>
+    <p><strong>{{ textos['ET000043'] || 'Puesto' }}:</strong> {{ puestoNombre }}</p>
+    <p><strong>{{ textos['ET000026'] || 'Área' }}:</strong> {{ areaNombre }}</p>
+    <br />
+    <p><strong>{{ textos['ET000021'] || 'Período' }}:</strong> {{ periodoActual }}</p>
+  </div>
+
+  <nav class="nav flex-column">
+    <a class="nav-link" data-bs-toggle="collapse" href="#capturaMenu" *ngIf="auth.tienePermiso('registrar_tiempo')">{{
+      textos['ET000012'] || 'Registro de tiempo' }} ▾</a>
+    <div class="collapse ms-3" id="capturaMenu">
+      <a class="nav-link" href="/timesheet">{{ textos['ET000044'] || 'Ingresar tiempo' }}</a>
+    </div>
+    <hr class="sidebar-separator" *ngIf="auth.tienePermiso('ver_reportes')" />
+    <a class="nav-link" data-bs-toggle="collapse" href="#reportesMenu" *ngIf="auth.tienePermiso('ver_reportes')">{{
+      textos['ET000045'] || 'Reportes' }} ▾</a>
+    <div class="collapse ms-3" id="reportesMenu" *ngIf="auth.tienePermiso('ver_reportes')">
+    <a class="nav-link" href="/reportes/fecha">
+        {{ textos['ET000193'] || 'Por Fecha' }}
+    </a>
+    <a class="nav-link" href="/reportes/cliente">
+      {{ textos['ET000194'] || 'Por Cliente' }}
+    </a>
+    <a class="nav-link" href="/reportes/consultor"  *ngIf="auth.tienePermiso('ver_reporte_consultores')">
+      {{ textos['ET000195'] || 'Por Consultor' }}
+    </a>
+    <a class="nav-link" href="/reportes/aprobadores"
+                *ngIf="auth.tienePermiso('ver_reporte_consultores')">
+                {{ textos['ET000300'] || 'Por Aprobador' }}
+            </a>
+    </div>
+    <hr class="sidebar-separator" *ngIf="auth.tienePermiso('aprobar_registros')">
+    <a class="nav-link" data-bs-toggle="collapse" href="#aprobacionMenu"
+      *ngIf="auth.tienePermiso('aprobar_registros')">{{
+      textos['ET000132'] || 'Aprobaciones' }} ▾</a>
+    <div class="collapse ms-3" id="aprobacionMenu">
+      <a class="nav-link" href="/aprobacion">{{ textos['ET000133'] || 'Revisar' }}</a>
+    </div>
+    <hr class="sidebar-separator" *ngIf="auth.tienePermiso('realizar_mantenimientos')">
+    <a class="nav-link" data-bs-toggle="collapse" href="#mantenimientoMenu"
+      *ngIf="auth.tienePermiso('realizar_mantenimientos')">{{ textos['ET000134'] || 'Mantenimientos' }} ▾</a>
+    <div class="collapse ms-3" id="mantenimientoMenu">
+      <a class="nav-link" href="/usuarios">{{ textos['ET000135'] || 'Usuarios' }}</a>
+    </div>
+    <hr class="sidebar-separator" />
+    <a class="nav-link salir-link" data-bs-toggle="modal" data-bs-target="#modalCerrarSesion">
+      {{ textos['ET000041'] }} ⏻
+    </a>
+  </nav>
+</div-->
+
+
+<div class="main">
+  <div class="header d-flex justify-content-between align-items-center">
+    <h5><strong>{{ textos['ET000012'] || 'Registro de tiempo' }}</strong></h5>
+    <div class="d-flex gap-2">
+      <button *ngIf="auth.tienePermiso('registrar_tiempo')" id="btnRegistrarTiempo" type="button"
+        class="btn btn-morado mb-3" (click)="abrirModalRegistro()" [disabled]="!tieneRegistroBOR()">
+        {{ textos['ET000057'] || 'Registrar horas' }}
+      </button>
+
+      <button *ngIf="auth.tienePermiso('registrar_tiempo')" id="btnEnviarAprobacion" type="button"
+        class="btn btn-morado mb-3"  style="min-width: 148px;" (click)="abrirModalEnvioAprobacion()"
+        [disabled]="enviandoAprobacion || registrosFacturables.length === 0 || bloquearSeleccion">
+        {{ textos['ET000059'] || 'Enviar a Aprobación' }}
+      </button>
+    </div>
+  </div>
+
+  <br>
+
+  <h6><strong>{{ textos['ET000013'] || 'Facturables' }}</strong></h6>
+
+  <div class="comentarios-box" *ngIf="comentarios.length > 0">
+    <p *ngFor="let c of comentarios">
+      <span> <strong>Usuario:</strong> {{ c.usuario }} | <strong>Proyecto:</strong> {{c.proyecto}} |<strong>Mensaje:</strong> {{ c.mensaje }}</span>
+    </p>
+  </div>
+
+  <div class="d-flex justify-content-end mb-2">
+    <button class="btn btn-outline-primary me-2" (click)="abrirModalEditar()"
+      [disabled]="!registroSeleccionado || !(registroSeleccionado.status === 'BOR' || registroSeleccionado.status === 'DEV')"
+      title="Modificar">
+      <i class="bi bi-pencil"></i>
+    </button>
+
+
+    <button class="btn btn-outline-danger" (click)="abrirModalEliminar()"
+      [disabled]="!registroSeleccionado || registroSeleccionado.status !== 'BOR'" title="Eliminar">
+      <i class="bi bi-trash"></i>
+    </button>
+  </div>
+
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th></th>
+        <th>{{ textos['ET000048'] || 'Fecha' }}</th>
+        <th>{{ textos['ET000049'] || 'País' }}</th>
+        <th>{{ textos['ET000050'] || 'Cliente' }}</th>
+        <th>{{ textos['ET000051'] || 'Proyecto' }}</th>
+        <th>{{ textos['ET000052'] || 'Línea de negocio' }}</th>
+        <th>{{ textos['ET000053'] || 'Horas' }}</th>
+        <!-- <th>{{ textos['ET000054'] || 'Gastos' }}</th> -->
+        <th>{{ textos['ET000056'] || 'Descripción' }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of registrosFacturables">
+        <td>
+          <input type="radio" name="registroSeleccionado" (change)="seleccionarRegistro(item)"
+            [checked]="registroSeleccionado === item" [disabled]="!(item.status === 'BOR' || item.status === 'DEV')" />
+
+        </td>
+        <td>{{ item.fecha | date:'dd/MM/yyyy' }}</td>
+        <td>{{ item.oficina }}</td>
+        <td>{{ item.cliente }}</td>
+        <td>{{ item.proyecto }}</td>
+        <td>{{ item.area }}</td>
+        <td>{{ item.horas }}</td>
+        <!-- <td>{{ item.gastos | currency:'USD':'symbol':'1.2-2' }}</td> -->
+        <td>{{ item.descripcion }}</td>
+      </tr>
+      <tr *ngIf="registrosFacturables.length === 0">
+        <td colspan="9" class="text-center">{{ textos['ET000030'] || 'No hay registros.' }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <br>
+
+  <h6><strong>{{ textos['ET000014'] || 'No Facturables' }}</strong></h6>
+
+  <div class="comentarios-box" *ngIf="comentariosNoFacturables.length > 0">
+    <p *ngFor="let c of comentariosNoFacturables">
+      <span> <strong>Usuario:</strong> {{ c.usuario }} | <strong>Proyecto:</strong> {{c.proyecto}} | <strong>Mensaje:</strong> {{ c.mensaje }}</span>
+    </p>
+  </div>
+
+  <div class="d-flex justify-content-end mb-2">
+    <button class="btn btn-outline-primary me-2" (click)="abrirModalEditar()"
+      [disabled]="!registroSeleccionado || !(registroSeleccionado.status === 'BOR' || registroSeleccionado.status === 'DEV')" title="Modificar">
+      <i class="bi bi-pencil"></i>
+    </button>
+
+    <button class="btn btn-outline-danger" (click)="abrirModalEliminar()"
+      [disabled]="!registroSeleccionado || registroSeleccionado.status !== 'BOR'" title="Eliminar">
+      <i class="bi bi-trash"></i>
+    </button>
+  </div>
+
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th></th>
+        <th>{{ textos['ET000048'] || 'Fecha' }}</th>
+        <th>{{ textos['ET000049'] || 'País' }}</th>
+        <th>{{ textos['ET000055'] || 'Proyecto / Tarea' }}</th>
+        <th>{{ textos['ET000052'] || 'Línea de negocio' }}</th>
+        <th>{{ textos['ET000053'] || 'Horas' }}</th>
+        <!-- <th>{{ textos['ET000054'] || 'Gastos' }}</th> -->
+        <th>{{ textos['ET000056'] || 'Descripción' }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of registrosNoFacturables">
+        <td>
+          <input type="radio" name="registroSeleccionado" (change)="seleccionarRegistro(item)"
+            [checked]="registroSeleccionado === item" [disabled]="!(item.status === 'BOR' || item.status === 'DEV')" />
+        </td>
+        <td>{{ item.fecha | date:'dd/MM/yyyy' }}</td>
+        <td>{{ item.oficina }}</td>
+        <td>{{ item.proyecto }}</td>
+        <td>{{ item.area }}</td>
+        <td>{{ item.horas }}</td>
+        <!-- <td>{{ item.gastos | currency:'USD':'symbol':'1.2-2' }}</td> -->
+        <td>{{ item.descripcion }}</td>
+      </tr>
+      <tr *ngIf="registrosNoFacturables.length === 0">
+        <td colspan="7" class="text-center">{{ textos['ET000030'] || 'No hay registros.' }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="totals-box mt-3">
+    <h6>{{ textos['ET000015'] || 'Totales' }}</h6>
+    <p><span>{{ textos['ET000016'] || 'Facturable' }}</span>: {{ totalFacturable }}</p>
+    <p><span>{{ textos['ET000017'] || 'No Facturable' }}</span>: {{ totalNoFacturable }}</p>
+    <p><span>{{ textos['ET000018'] || 'Total horas' }}</span>: {{ totalHoras }}</p>
+    <!-- <p><span>{{ textos['ET000019'] || 'Total gastos' }}</span>: {{ totalGastos | currency:'USD' }}</p> -->
+  </div>
+
+
+  <!-- Modal para registrar tiempo -->
+  <div class="modal fade" id="formModal" tabindex="-1" aria-labelledby="formModalLabel" aria-hidden="true">
+    <div class="modal-dialog mx-auto" style="max-width: 850px; margin-top: 20px;">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="formModalLabel">Timesheet Web</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <div class="container">
+            <div class="form-section text-center">
+              <div class="row mb-3 justify-content-center">
+
+                <div *ngIf="mensajeExito" class="alert alert-success mt-3 text-center">
+                  {{ mensajeExito }}
+                </div>
+
+                <div *ngIf="errorMensaje" class="alert alert-danger mt-3 text-center">
+                  {{ errorMensaje }}
+                </div>
+
+                <div *ngIf="mensajeProyectoError" class="alert alert-danger mt-2 text-center">
+                  {{ mensajeProyectoError }}
+                </div>
+
+                <div *ngIf="mensajeClienteError" class="alert alert-danger mt-2 text-center">
+                  {{ mensajeClienteError }}
+                </div>
+
+                <div class="col-12 col-md-4">
+                  <label class="form-label" data-key="ET000021">{{ textos['ET000021'] || 'Periodo' }}</label>
+                  <input type="text" class="form-control" [value]="periodoActual" readonly>
+                  <input type="hidden" [value]="periodo" />
+                </div>
+
+                <div *ngIf="flagFechaRango; else fechaSimple">
+                  <div class="row mb-2 justify-content-center">
+                    <!-- Fecha Desde -->
+                    <div class="col-12 col-md-4">
+                      <label class="form-label">{{ textos['ET000000'] || 'Desde' }} </label>
+                      <div class="input-group">
+                        <input class="form-control" placeholder="{{ textos['ET000137'] || 'Seleccionar fecha' }}" [(ngModel)]="fechaDesdeRango" [markDisabled]="deshabilitarFinesSemana"
+                          name="fechaDesdeRango" [minDate]="minDateUI || fechaDesde"  [startDate]="minDateUI || fechaDesde" [navigation]="'none'" readonly ngbDatepicker #d1="ngbDatepicker" (click)="d1.toggle()">
+                        <button class="btn btn-outline-secondary" (click)="d1.toggle()" type="button">
+                          <i class="bi bi-calendar-event"></i>
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- Fecha Hasta -->
+                    <div class="col-12 col-md-4">
+                      <label class="form-label">{{ textos['ET000000'] || 'Hasta' }} </label>
+                      <div class="input-group">
+                        <input class="form-control" placeholder="{{ textos['ET000137'] || 'Seleccionar fecha' }}" [(ngModel)]="fechaHastaRango" [markDisabled]="deshabilitarFinesSemana"
+                          name="fechaHastaRango" [minDate]="minDateUI || fechaDesde" [startDate]="minDateUI || fechaDesde"  [maxDate]="fechaHasta" [navigation]="'none'" readonly ngbDatepicker #d2="ngbDatepicker"
+                          (click)="d2.toggle()">
+                        <button class="btn btn-outline-secondary" (click)="d2.toggle()" type="button">
+                          <i class="bi bi-calendar-event"></i>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Fecha simple -->
+                <ng-template #fechaSimple>
+                  <div class="col-12 col-md-4">
+                    <label class="form-label">{{ textos['ET000022'] || 'Día' }} </label>
+                    <div class="input-group">
+                      <input class="form-control" placeholder="{{ textos['ET000137'] || 'Seleccionar fecha' }}" [(ngModel)]="modeloFecha"
+                        name="modeloFecha" readonly ngbDatepicker #d="ngbDatepicker" [minDate]="minDateUI || fechaDesde" 
+                        [maxDate]="fechaHasta" [startDate]="minDateUI || fechaDesde" [navigation]="'none'" [markDisabled]="deshabilitarFinesSemana"
+                        (click)="d.toggle()" (dateSelect)="onDateSelect($event)">
+                      <button class="btn btn-outline-secondary" (click)="d.toggle()" type="button">
+                        <i class="bi bi-calendar-event"></i>
+                      </button>
+                    </div>
+                  </div>
+                </ng-template>
+              </div>
+
+              <div class="form-check form-check-inline">
+                <input id="radioFacturable" class="form-check-input border-purple" type="radio" name="facturable"
+                  value="F" [(ngModel)]="facturable" (change)="onFacturableChange()" />
+                <label class="form-check-label text-purple" for="radioFacturable" data-key="ET000016">{{
+                  textos['ET000016'] || 'Facturable' }}</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input id="radioNoFacturable" class="form-check-input border-purple" type="radio" name="facturable"
+                  value="N" [(ngModel)]="facturable" (change)="onFacturableChange()" />
+                <label class="form-check-label text-purple" for="radioNoFacturable" data-key="ET000017">{{
+                  textos['ET000017'] || 'No Facturable' }}</label>
+              </div>
+
+              <div class="row mb-3 justify-content-center">
+                <div class="col-12 col-md-4">
+                  <label class="form-label" data-key="ET000023">{{ textos['ET000023'] || 'Oficina' }}</label>
+                  <select [(ngModel)]="oficinaSeleccionadaId" (change)="onOficinaChange()" name="oficinaSeleccionada"
+                    class="form-select">
+                    <option *ngFor="let oficina of listaOficinas" [value]="oficina.fd_id_oficina">
+                      {{ oficina.fd_descripcion }}
+                    </option>
+                  </select>
+                  <input type="hidden" [value]="oficinaSeleccionadaId" name="oficinaSeleccionadaId" />
+                </div>
+
+                <div class="col-12 col-md-4" *ngIf="facturable === 'F'">
+                  <label class="form-label" for="txtCliente" data-key="ET000024">{{ textos['ET000024'] ||
+                    'Cliente'}}</label>
+                  <div class="input-group">
+                    <input id="txtCliente" type="text" class="form-control" [value]="clienteNombre" readonly
+                      (click)="abrirModalCliente()" />
+                    <button type="button" class="btn btn-outline-secondary" (click)="abrirModalCliente()">
+                      <i class="bi bi-search"></i>
+                    </button>
+                  </div>
+                  <input type="hidden" [value]="clienteId" name="clienteId" />
+                </div>
+
+                <div class="col-12 col-md-4">
+                  <label class="form-label" data-key="ET000025"> {{ facturable === 'F' ? (textos['ET000025'] ||
+                    'Proyecto') : (textos['ET000058'] || 'CeCo') }}</label>
+                  <div class="input-group">
+                    <input type="text" class="form-control" [value]="proyectoNombre" readonly
+                      (click)="abrirModalProyecto()" />
+                    <button type="button" class="btn btn-outline-secondary" (click)="abrirModalProyecto()">
+                      <i class="bi bi-search"></i>
+                    </button>
+                  </div>
+                  <input type="hidden" [value]="proyectoId" />
+                </div>
+              </div>
+
+              <div class="row mb-3 justify-content-center">
+                <div class="col-12 col-md-4">
+                  <label class="form-label" data-key="ET000026">{{ textos['ET000026'] || 'Línea de negocio' }}</label>
+                  <input type="text" class="form-control" [(ngModel)]="areaNombreFormulario" name="areaNombreFormulario"
+                    readonly />
+                  <input type="hidden" [value]="areaIdFormulario" />
+                </div>
+
+                <div class="col-12 col-md-4">
+                  <label class="form-label" data-key="ET000027">{{ textos['ET000027'] || 'Horas' }}</label>
+                  <input type="number" class="form-control" [(ngModel)]="horas" name="horas" min="1" max="8" (input)="onHorasInput()"
+                    (keydown)="prevenirHorasInvalidas($event)" #horasInput="ngModel" />
+                </div>
+                
+                <!-- <div class="col-12 col-md-4">
+                                  <label class="form-label" data-key="ET000028">{{ textos['ET000028'] || 'Gastos' }}</label>
+                                  <input type="number" class="form-control" [(ngModel)]="gastos" name="gastos" min="1" step="1"
+                                    (input)="onGastosInput($event)" />
+                                </div> -->
+                <div class="col-12 col-md-4" *ngIf="mostrarTicket">
+                  <label class="form-label">Número de Ticket</label>
+                  <input type="text" class="form-control" [(ngModel)]="ticket" />
+                </div>
+                </div>
+
+              <div class="mb-3 text-center">
+                <label class="form-label" data-key="ET000029">{{ textos['ET000029'] || 'Descripción' }}</label>
+                <textarea class="form-control mx-auto" [(ngModel)]="descripcion" name="descripcion" rows="2"
+                  style="width: 50%; height: 40px;" [readonly]="!horasValidas" required></textarea>
+              </div>
+
+              <div class="text-center">
+                <button type="button" class="btn btn-morado mx-auto" style="width: 50%;" (click)="guardarDatos()">{{
+                  textos['ET000020'] || 'Guardar Datos' }}</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal exclusivo para modificar registro -->
+  <div class="modal fade" id="modalModificar" tabindex="-1" aria-labelledby="modalModificarLabel" aria-hidden="true">
+    <div class="modal-dialog mx-auto" style="max-width: 350px; margin-top: 100px;">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalModificarLabel">{{ textos['ET000081'] || 'Modificar Registro' }} </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <div class="container">
+            <div *ngIf="mensajeExito" class="alert alert-success mt-3 text-center">{{ mensajeExito }}</div>
+            <div *ngIf="errorMensaje" class="alert alert-danger mt-3 text-center">{{ errorMensaje }}</div>
+
+            <div class="mb-3">
+              <label class="form-label" data-key="ET000027">{{ textos['ET000027'] || 'Horas' }}</label>
+              <input type="number" class="form-control" [(ngModel)]="horas" min="1" max="8" (input)="onHorasInput()"
+                (keydown)="prevenirHorasInvalidas($event)" required />
+            </div>
+
+            <!-- <div class="mb-3">
+              <label class="form-label" data-key="ET000028">{{ textos['ET000028'] || 'Gastos' }}</label>
+              <input type="number" class="form-control" [(ngModel)]="gastos" min="0" step="1"
+                (input)="onGastosInput($event)" />
+            </div> -->
+
+            <div class="mb-3">
+              <label class="form-label" data-key="ET000029">{{ textos['ET000029'] || 'Descripción' }}</label>
+              <textarea class="form-control" [(ngModel)]="descripcion" rows="3" [readonly]="!horasValidas"
+                required></textarea>
+            </div>
+
+            <div class="text-center">
+              <button type="button" class="btn btn-morado mx-auto" style="width: 50%;" (click)="modificarDatos()">{{
+                textos['ET000020'] || 'Guardar Datos' }}</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de confirmación eliminar -->
+  <div class="modal fade" id="modalEliminar" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog mx-auto" style="max-width: 350px; margin-top: 100px;">
+      <div class="modal-content">
+        <div class="modal-header bg-danger text-white">
+          <h5 class="modal-title">{{ textos['ET000082'] || 'Confirmar eliminación' }} </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div *ngIf="mensajeExito" class="alert alert-success mt-3 text-center">
+            {{ mensajeExito }}
+          </div>
+          <p>{{ textos['ET000083'] || '¿Seguro que quieres eliminar el registro?' }} </p>
+          <ul>
+            <li><strong>{{ textos['ET000084'] || 'Fecha' }}:</strong> {{ registroSeleccionado?.fecha | date:'dd/MM/yyyy' }}</li>
+            <li><strong>{{ textos['ET000024'] || 'Cliente' }}:</strong> {{ registroSeleccionado?.cliente }}</li>
+            <li><strong>{{ textos['ET000025'] || 'Proyecto' }}:</strong> {{ registroSeleccionado?.proyecto }}</li>
+            <li><strong>{{ textos['ET000027'] || 'Horas' }}:</strong> {{ registroSeleccionado?.horas }}</li>
+            <!-- <li><strong>{{ textos['ET000028'] || 'Gastos' }}:</strong> {{ registroSeleccionado?.gastos }}</li> -->
+          </ul>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">{{ textos['ET000074'] || 'Cancelar' }} </button>
+          <button class="btn btn-danger" (click)="eliminarDatos()">{{ textos['ET000136'] || 'Eliminar' }} </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Confirmación Envío -->
+  <div class="modal fade" id="modalEnvioAprobacion" tabindex="-1" aria-labelledby="modalEnvioAprobacionLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalEnvioAprobacionLabel">{{ textos['ET000064'] || 'Confirmar envío a aprobación'
+            }}</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"
+            [disabled]="enviandoAprobacion"></button>
+        </div>
+        <div class="modal-body">
+          <div *ngIf="mensajeExito" class="alert alert-success mt-3 text-center">
+            {{ mensajeExito }}
+          </div>
+
+          <div *ngIf="errorMensaje" class="alert alert-danger mt-3 text-center">
+            {{ errorMensaje }}
+          </div>
+
+          <p
+            [innerHTML]="textos['ET000062'] || '¿Está seguro que desea enviar todos los registros del periodo actual a aprobación?<br>Esta acción no se puede deshacer.'">
+          </p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" [disabled]="enviandoAprobacion">{{
+            textos['ET000074'] || 'Cancelar'}}</button>
+          <button type="button" class="btn btn-primary" (click)="confirmarEnvioAprobacion()"
+            [disabled]="enviandoAprobacion" *ngIf="!ocultarBotonEnvio">
+            {{ textos['ET000063'] || 'Sí, enviar' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Cliente -->
+  <div class="modal fade" id="modalCliente" tabindex="-1" aria-labelledby="modalClienteLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalClienteLabel">{{ textos['ET000031'] || 'Buscar Cliente' }}</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <input type="text" class="form-control mb-2" placeholder=" {{ textos['ET000032'] || 'Filtrar cliente...' }}" [(ngModel)]="filtroCliente" 
+          (input)="buscarClientes()" />
+
+          <div *ngIf="listaClientes.length === 0" class="text-center text-muted">
+            {{ textos['ET000033'] || 'No se encontraron clientes.' }}
+          </div>
+
+          <ul class="list-group">
+            <li *ngFor="let cliente of listaClientes" class="list-group-item"
+              [class.active]="cliente.atr_IdCliente === clienteSeleccionadoId"
+              (click)="clienteSeleccionadoId = cliente.atr_IdCliente" (dblclick)="seleccionarCliente()"
+              style="cursor: pointer;">
+              {{ cliente.atr_Descripcion }}
+            </li>
+          </ul>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-morado mx-auto" (click)="seleccionarCliente()">Seleccionar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Proyecto -->
+  <div class="modal fade" id="modalProyecto" tabindex="-1" aria-labelledby="modalProyectoLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalProyectoLabel">  {{ textos['ET000035'] || 'Buscar Proyecto' }}</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+
+        <div class="modal-body">
+          <input type="text" class="form-control mb-2" placeholder=" {{ textos['ET000036'] || 'Filtrar proyecto...' }}" [(ngModel)]="filtroProyecto" 
+          (input)="buscarProyectos()" />
+
+          <div *ngIf="listaProyectos.length === 0" class="text-center text-muted">
+            {{ textos['ET000037'] || 'No se encontraron proyectos.' }}
+          </div>
+
+          <ul class="list-group" *ngIf="listaProyectos.length > 0">
+            <li *ngFor="let proyecto of listaProyectos" class="list-group-item"
+              [class.active]="proyecto.id_proyecto === proyectoSeleccionadoId"
+              (click)="proyectoSeleccionadoId = proyecto.id_proyecto" (dblclick)="seleccionarProyecto()"
+              style="cursor: pointer;">
+              {{ proyecto.nombre_proyecto }}
+            </li>
+          </ul>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-morado mx-auto" (click)="seleccionarProyecto()"> {{ textos['ET000034'] || 'Seleccionar' }}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Cerrar Sesión -->
+  <div class="modal fade" id="modalCerrarSesion" tabindex="-1" aria-labelledby="modalCerrarSesionLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalCerrarSesionLabel"> {{ textos['ET000103'] || '¿Desea cerrar sesión?' }} </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          {{ textos['ET000104'] || 'Se cerrará la sesión actual y volverá al inicio de sesión.' }}
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ textos['ET000000'] || 'Cancelar' }} </button>
+          <button type="button" class="btn btn-danger" (click)="cerrarSesion()">{{ textos['ET000105'] || 'Cerrar sesión' }} </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

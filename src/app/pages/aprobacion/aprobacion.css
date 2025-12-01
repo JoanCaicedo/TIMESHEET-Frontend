@@ -1,0 +1,229 @@
+
+/* ================== GENERAL ================== */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    background-color: #f4f4f4;
+}
+
+h5 strong {
+  color: #6800FF; /* Morado Bootstrap */
+}
+
+h6 strong {
+  color: #6800FF; /* Morado Bootstrap */
+}
+/* ================== SIDEBAR ================== */
+.sidebar {
+    width: 220px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: #fafafa;
+    border-right: 1px solid #ddd;
+    padding-top: 20px;
+    z-index: 1050;
+    overflow-y: auto;
+}
+
+    .sidebar img.logo {
+        position: relative;
+        z-index: 1070;
+        width: 200px;
+        display: block;
+        margin: -10px auto 20px;
+    }
+
+.sidebar-info {
+    color: #444;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 0 15px 10px;
+    border-bottom: 1px solid #ddd;
+    margin: 60px 0 20px;
+}
+
+.sidebar-info strong {
+  color: #6800FF; 
+}
+
+    .sidebar-info p {
+        margin: 4px 0;
+    }
+
+.sidebar .nav-link {
+    color: #333;
+    font-size: 14px;
+    padding: 10px 20px;
+    display: block;
+    text-decoration: none;
+    background-color: transparent;
+    border-bottom: 3px solid transparent;
+    transition: color 0.3s ease;
+}
+
+    .sidebar .nav-link:hover {
+        color: #6800FF;
+        background-color: transparent;
+    }
+
+    .sidebar .nav-link.active {
+        color: #6800FF;
+        font-weight: 700;
+        border-bottom: 3px solid #6800FF;
+    }
+
+.sidebar-separator {
+    border: none;
+    border-top: 1px solid #d3d3d3;
+    margin: 20px 0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    opacity: 1;
+}
+
+.sidebar .submenu {
+    display: none;
+    padding-left: 20px;
+}
+
+    .sidebar .submenu .nav-link {
+        font-size: 13px;
+        padding: 8px 20px;
+    }
+
+    .sidebar .submenu.show {
+        display: block;
+    }
+
+/* ================== TOP NAVBAR ================== */
+.top-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background-color: #fafafa;
+    color: #333;
+    font-weight: 600;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    padding: 10px 20px;
+    gap: 12px;
+    z-index: 1060;
+    border-right: 1px solid #ddd;
+}
+
+    .top-navbar strong {
+        color: #333;
+    }
+
+    .top-navbar .navbar-info {
+        font-weight: 500;
+        font-size: 14px;
+        color: #666;
+        white-space: nowrap;
+    }
+
+/* ================== MAIN CONTENT ================== */
+.main {
+    margin-left: 240px;
+    padding: 90px 30px 30px 30px;
+}
+
+/* ================== BOTONES ================== */
+.btn-morado {
+    background-color: #6800FF;
+    color: white;
+    border-radius: 8px;
+    border: none;
+    font-weight: 600;
+    padding: 8px 12px;
+    font-size: 14px;
+    cursor: pointer;
+   
+    width: 120px; 
+    min-width: 120px; 
+    max-width: 120px; 
+
+    display: inline-block;
+    white-space: nowrap; 
+}
+
+    .btn-morado:hover {
+        background-color: #ff00ac;
+        color: white;
+    }
+
+.btn.btn-outline-secondary {
+  border-color: #6800FF; 
+  color: #6800FF; /* texto morado */
+}
+
+.btn.btn-outline-secondary:hover {
+  background-color: #6800FF; /* fondo morado al pasar el mouse */
+  color: white; /* texto blanco al hover */
+  border-color: #6800FF; /* borde morado al hover */
+}
+
+
+
+/* ================== MODAL ================== */
+.modal-content {
+    border-radius: 8px;
+    border: 2px solid #6800FF;
+}
+
+.modal-header {
+    background-color: white;
+    color: #6800FF;
+    font-weight: 600;
+    padding: 8px 16px;
+}
+
+
+/* ================== TABLAS ================== */
+.table {
+    width: 100%;
+    margin-bottom: 1rem;
+    color: #212529;
+    border-collapse: collapse;
+    border: 1px solid #ddd;
+}
+
+    .table th,
+    .table td {
+        padding: 8px 12px;
+        border: 1px solid #ddd;
+        vertical-align: middle;
+        font-size: 13px;
+    }
+
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: #f9f9f9;
+}
+
+/* ================== OTROS ================== */
+#dropdownIdioma {
+    cursor: pointer;
+    padding: 4px 10px;
+    font-weight: 600;
+}
+
+.salir-link {
+    color: #6800FF !important;
+    font-weight: bold;
+    text-decoration: none;
+    transition: none;
+}
+
+    .salir-link:hover {
+        color: #ff00ac !important;
+        background-color: transparent !important;
+    }
+
+strong[data-key] {
+    color: #6800FF;
+    font-weight: 700;
+}

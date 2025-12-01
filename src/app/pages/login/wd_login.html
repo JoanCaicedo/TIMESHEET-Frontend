@@ -1,0 +1,110 @@
+<div class="login-background">
+  <div class="login-card">
+    <!-- Selector de idioma -->
+    <div class="dropdown">
+      <button class="btn btn-light dropdown-toggle" type="button" id="dropdownIdioma" data-bs-toggle="dropdown"
+        aria-expanded="false">
+        <img id="flag-icon" [src]="'https://flagcdn.com/w20/' + mapIdiomasDisplay[idiomaActual].bandera + '.png'"
+          alt="{{ mapIdiomasDisplay[idiomaActual].codigo }}" />
+        <span id="lang-code">{{ mapIdiomasDisplay[idiomaActual].codigo }}</span>
+      </button>
+
+      <ul class="dropdown-menu dropdown-menu-end">
+        <li>
+          <button type="button" class="dropdown-item" (click)="cambiarIdioma('ES')">
+            <img src="https://flagcdn.com/w20/cr.png" alt="ES" /> Español
+          </button>
+        </li>
+        <li>
+          <button type="button" class="dropdown-item" (click)="cambiarIdioma('EN')">
+            <img src="https://flagcdn.com/w20/us.png" alt="EN" /> English
+          </button>
+        </li>
+        <li>
+          <button type="button" class="dropdown-item" (click)="cambiarIdioma('PT')">
+            <img src="https://flagcdn.com/w20/br.png" alt="PT" /> Português
+          </button>
+        </li>
+      </ul>
+    </div>
+
+    <br />
+
+    <!-- Logo -->
+    <!-- <img src="assets/images/logoqintess.png" class="logo" alt="Logo Qintess" /> -->
+
+
+    <!-- Título -->
+    <h5 class="text-center mb-3" id="titulo">
+      {{ textos['ET000001'] || 'Inicia sesión para continuar' }}
+    </h5>
+
+    <div *ngIf="errorMensaje" class="alert alert-danger mt-3 text-center">
+      {{ errorMensaje }}
+    </div>
+
+    <!-- Formulario 
+    <form (ngSubmit)="login()" #loginForm="ngForm" novalidate>
+      <div class="mb-3">
+      <label for="usuario" class="form-label" id="labelUsuario">
+        {{ textos['ET000002'] || 'Usuario' }}
+      </label>
+      <input type="text" id="usuario" name="usuario" class="form-control"
+        [placeholder]="textos['ET000003'] || 'Ingresa tu usuario'" [(ngModel)]="username" required />
+    </div>
+
+    <div class="mb-3 position-relative">
+      <label for="clave" class="form-label" id="labelClave">
+        {{ textos['ET000004'] || 'Contraseña' }}
+      </label>
+      <input [type]="passwordFieldType" id="clave" name="clave" class="form-control"
+        [placeholder]="textos['ET000005'] || 'Introducir contraseña'" [(ngModel)]="password" required />
+    </div> 
+
+       <button type="submit" class="btn btn-primary w-100">
+      {{ textos['ET000006'] || 'Iniciar sesión' }}
+    </button> -->
+
+    <button type="submit" (click)="loginConMicrosoft()" class="btn btn-microsoft" [disabled]="loadingSSO">
+      <svg width="21" height="21" viewBox="0 0 21 21" *ngIf="!loadingSSO">
+        <rect x="1" y="1" width="9" height="9" fill="#f25022" />
+        <rect x="1" y="11" width="9" height="9" fill="#00a4ef" />
+        <rect x="11" y="1" width="9" height="9" fill="#7fba00" />
+        <rect x="11" y="11" width="9" height="9" fill="#ffb900" />
+      </svg>
+
+      <img *ngIf="loadingSSO" src="/assets/images/Preloader_200px.gif" alt="Cargando..." width="21" height="21" />
+      <span>{{ loadingSSO ? 'Iniciando sesión...' : 'Iniciar sesión con Microsoft' }}</span>
+    </button>
+    <!-- </form> -->
+
+    <!-- Modal de cambio de contraseña
+  <div class="modal fade" id="modalCambioPassword" tabindex="-1" aria-labelledby="modalCambioPasswordLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalCambioPasswordLabel">{{ textos['ET000212'] || 'Cambiar contraseña' }}</h5>
+        </div>
+        <div class="modal-body">
+          <div *ngIf="errorMensaje" class="alert alert-danger">{{ errorMensaje }}</div>
+          <div *ngIf="mensajeExito" class="alert alert-success mt-3 text-center">{{ mensajeExito }}</div>
+
+          <div class="mb-3">
+            <label>{{ textos['ET000213'] || 'Nueva contraseña' }}</label>
+            <input type="password" class="form-control" [(ngModel)]="nuevaPassword">
+          </div>
+          <div class="mb-3">
+            <label>{{ textos['ET000214'] || 'Confirmar contraseña' }}</label>
+            <input type="password" class="form-control" [(ngModel)]="confirmPassword">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" (click)="confirmarCambioPassword()">{{ textos['ET000215'] ||
+            'Guardar' }}</button>
+        </div>
+      </div>
+    </div>
+  </div> -->
+  </div>
+</div>

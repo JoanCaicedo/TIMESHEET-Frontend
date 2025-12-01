@@ -1,0 +1,16 @@
+/* You can add global styles to this file, and also import other style files */
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+.ngb-dp-day.selected,
+.ngb-dp-day.bg-primary {
+  background-color: #800080 !important;  /* morado */
+  color: #ffffff !important;
+  border-radius: 0.25rem;
+}
+
+.ngb-dp-day.selected:hover,
+.ngb-dp-day.bg-primary:hover {
+  background-color: #a64ca6 !important;
+}

@@ -1,0 +1,73 @@
+<div class="sidebar">
+  <div class="sidebar-info mb-3 px-3">
+    <div><strong style="margin: 37px;">Timesheet Web</strong></div>
+    <hr class="sidebar-separator" />
+    <p><strong>{{ textos['ET000023'] || 'Oficina'}}:</strong> {{ oficinaNombre }}</p>
+    <p><strong>{{ textos['ET000042'] || 'Empleado' }}:</strong> {{ empleadoNombre }}</p>
+    <p><strong>{{ textos['ET000043'] || 'Puesto' }}:</strong> {{ puestoNombre }}</p>
+    <p><strong>{{ textos['ET000026'] || 'Línea de negocio'}}:</strong> {{ areaNombre }}</p>
+    <br />
+    <p><strong>{{ textos['ET000021'] || 'Período'}}:</strong> {{ periodoActual }}</p>
+  </div>
+
+  <nav class="nav flex-column">
+    <a class="nav-link" data-bs-toggle="collapse" href="#capturaMenu"
+       *ngIf="auth.tienePermiso('registrar_tiempo')">
+      {{ textos['ET000012'] || 'Registro de tiempo' }} ▾
+    </a>
+    <div class="collapse ms-3" id="capturaMenu">
+      <a class="nav-link" [routerLink]="['/timesheet']">
+        {{ textos['ET000044'] || 'Ingresar tiempo' }}
+      </a>
+    </div>
+
+    <hr class="sidebar-separator" *ngIf="auth.tienePermiso('ver_reportes')" />
+    <a class="nav-link" data-bs-toggle="collapse" href="#reportesMenu"
+       *ngIf="auth.tienePermiso('ver_reportes')">
+      {{ textos['ET000045'] || 'Reportes' }} ▾
+    </a>
+    <div class="collapse ms-3" id="reportesMenu" *ngIf="auth.tienePermiso('ver_reportes')">
+      <a class="nav-link" [routerLink]="['/reportes/fecha']">
+        {{ textos['ET000193'] || 'Por Fecha' }}
+      </a>
+      <a class="nav-link" [routerLink]="['/reportes/cliente']">
+        {{ textos['ET000194'] || 'Por Cliente' }}
+      </a>
+      <a class="nav-link" [routerLink]="['/reportes/consultor']"
+         *ngIf="auth.tienePermiso('ver_reporte_consultores')">
+        {{ textos['ET000195'] || 'Por Consultor' }}
+      </a>
+      <a class="nav-link" [routerLink]="['/reportes/aprobadores']"
+         *ngIf="auth.tienePermiso('ver_reporte_aprobadores')">
+        {{ textos['ET000300'] || 'Por Aprobador' }}
+      </a>
+    </div>
+
+    <hr class="sidebar-separator" *ngIf="auth.tienePermiso('aprobar_registros')">
+    <a class="nav-link" data-bs-toggle="collapse" href="#aprobacionMenu"
+       *ngIf="auth.tienePermiso('aprobar_registros')">
+      {{ textos['ET000132'] || 'Aprobaciones' }} ▾
+    </a>
+    <div class="collapse ms-3" id="aprobacionMenu">
+      <a class="nav-link" [routerLink]="['/aprobacion']">
+        {{ textos['ET000133'] || 'Revisar' }}
+      </a>
+    </div>
+
+    <hr class="sidebar-separator" *ngIf="auth.tienePermiso('realizar_mantenimientos')">
+    <a class="nav-link" data-bs-toggle="collapse" href="#mantenimientoMenu"
+       *ngIf="auth.tienePermiso('realizar_mantenimientos')">
+      {{ textos['ET000134'] || 'Mantenimientos' }} ▾
+    </a>
+    <div class="collapse ms-3" id="mantenimientoMenu">
+      <a class="nav-link" [routerLink]="['/usuarios']">
+        {{ textos['ET000135'] || 'Usuarios' }}
+      </a>
+    </div>
+
+    <hr class="sidebar-separator" />
+    <a class="nav-link salir-link" data-bs-toggle="modal" data-bs-target="#modalCerrarSesion">
+      {{ textos['ET000041'] || 'Cerrar sesión'}} ⏻
+    </a>
+  </nav>
+</div>

@@ -1,0 +1,422 @@
+<!--nav class="top-navbar d-flex justify-content-between align-items-center">
+    <img src="assets/images/qintess-logo.png" class="logo" alt="Logo Qintess" />
+
+    <div class="dropdown">
+        <button class="btn btn-light dropdown-toggle d-flex align-items-center" type="button" id="dropdownIdioma"
+            data-bs-toggle="dropdown" aria-expanded="false" style="gap: 6px;">
+            <img id="flag-icon" [src]="'https://flagcdn.com/w20/' + mapIdiomasDisplay[idiomaActual].bandera + '.png'"
+                alt="{{ mapIdiomasDisplay[idiomaActual].codigo }}" />
+            <span id="lang-code">{{ mapIdiomasDisplay[idiomaActual].codigo }}</span>
+        </button>
+
+        <ul class="dropdown-menu dropdown-menu-end">
+            <li>
+                <button type="button" class="dropdown-item" (click)="cambiarIdioma('ES')">
+                    <img src="https://flagcdn.com/w20/cr.png" alt="ES" /> Español
+                </button>
+            </li>
+            <li>
+                <button type="button" class="dropdown-item" (click)="cambiarIdioma('EN')">
+                    <img src="https://flagcdn.com/w20/us.png" alt="EN" /> English
+                </button>
+            </li>
+            <li>
+                <button type="button" class="dropdown-item" (click)="cambiarIdioma('PT')">
+                    <img src="https://flagcdn.com/w20/br.png" alt="PT" /> Português
+                </button>
+            </li>
+        </ul>
+    </div>
+</nav-->
+
+<!--div class="sidebar">
+    <div class="sidebar-info mb-3 px-3">
+        <div><strong style="margin: 37px;">Timesheet Web</strong></div>
+        <hr class="sidebar-separator" />
+        <p><strong>{{ textos['ET000151'] || 'Oficina'}}:</strong> {{ oficinaNombre }}</p>
+        <p><strong>{{ textos['ET000152'] || 'Empleado' }}:</strong> {{ empleadoNombre }}</p>
+        <p><strong>{{ textos['ET000153'] || 'Puesto' }}:</strong> {{ puestoNombre }}</p>
+        <p><strong>{{ textos['ET000154'] || 'Línea de negocio'}}:</strong> {{ areaNombre }}</p>
+        <br />
+        <p><strong>{{ textos['ET000155'] || 'Período'}}:</strong> {{ periodoActual }}</p>
+    </div>
+
+    <nav class="nav flex-column">
+        <a class="nav-link" data-bs-toggle="collapse" href="#capturaMenu"
+            *ngIf="auth.tienePermiso('registrar_tiempo')">{{
+            textos['ET000156'] || 'Registro de tiempo' }} ▾</a>
+        <div class="collapse ms-3" id="capturaMenu">
+            <a class="nav-link" href="/timesheet">{{ textos['ET000157'] || 'Ingresar tiempo' }}</a>
+        </div>
+        <hr class="sidebar-separator" *ngIf="auth.tienePermiso('ver_reportes')" />
+        <a class="nav-link" data-bs-toggle="collapse" href="#reportesMenu" *ngIf="auth.tienePermiso('ver_reportes')">{{
+            textos['ET000158'] || 'Reportes' }} ▾</a>
+        <div class="collapse ms-3" id="reportesMenu" *ngIf="auth.tienePermiso('ver_reportes')">
+            <a class="nav-link" href="/reportes/fecha">
+                {{ textos['ET000159'] || 'Por Fecha' }}
+            </a>
+            <a class="nav-link" href="/reportes/cliente">
+                {{ textos['ET000160'] || 'Por Cliente' }}
+            </a>
+            <a class="nav-link" href="/reportes/consultor" *ngIf="auth.tienePermiso('ver_reporte_consultores')">
+                {{ textos['ET000161'] || 'Por Consultor' }}
+            </a>
+            <a class="nav-link" href="/reportes/aprobadores"
+                *ngIf="auth.tienePermiso('ver_reporte_consultores')">
+                {{ textos['ET000300'] || 'Por Aprobador' }}
+            </a>
+        </div>
+        <hr class="sidebar-separator" *ngIf="auth.tienePermiso('aprobar_registros')">
+        <a class="nav-link" data-bs-toggle="collapse" href="#aprobacionMenu"
+            *ngIf="auth.tienePermiso('aprobar_registros')">{{ textos['ET000162'] || 'Aprobaciones' }} ▾</a>
+        <div class="collapse ms-3" id="aprobacionMenu">
+            <a class="nav-link" href="/aprobacion">{{ textos['ET000163'] || 'Revisar' }}</a>
+        </div>
+        <hr class="sidebar-separator" *ngIf="auth.tienePermiso('realizar_mantenimientos')">
+        <a class="nav-link" data-bs-toggle="collapse" href="#mantenimientoMenu"
+            *ngIf="auth.tienePermiso('realizar_mantenimientos')">{{ textos['ET000164'] || 'Mantenimientos' }} ▾</a>
+        <div class="collapse ms-3" id="mantenimientoMenu">
+            <a class="nav-link" href="/usuarios">{{ textos['ET000165'] || 'Usuarios' }}</a>
+        </div>
+        <hr class="sidebar-separator" />
+        <a class="nav-link salir-link" data-bs-toggle="modal" data-bs-target="#modalCerrarSesion">
+            {{ textos['ET000166'] || 'Cerrar sesión'}} ⏻
+        </a>
+    </nav>
+</div-->
+<div class="main">
+    <h6><strong>{{ textos['ET000167'] || 'Gestión de Usuarios' }}</strong></h6>
+
+    <!-- Contenedor que tenga el mismo ancho que la tabla -->
+    <div class="d-flex align-items-center mb-3" style="width: 100%; max-width: fit-content;">
+        <!-- Filtro por nombre y apellido -->
+        <input type="text" class="form-control me-2" placeholder="Buscar por nombre" [(ngModel)]="filtroUsername"
+            (ngModelChange)="paginaActual = 1" style="max-width: 300px;">
+
+        <!-- Botón Registrar alineado a la derecha -->
+        <button class="btn btn-morado" style="width: 180px;" (click)="abrirModalRegistro()">
+            <i class="bi bi-person-plus"></i> {{ textos['ET000168'] || 'Registrar' }}
+        </button>
+    </div>
+
+    <!-- Tabla de usuarios -->
+    <div class="table-container"  id="tableContainer">
+    <table class="table table-striped w-auto">
+        <thead>
+            <tr>
+                <th>{{ textos['ET000142'] || 'Usuario' }}</th>
+                <th>{{ textos['ET000143'] || 'Nombre' }}</th>
+                <th>{{ textos['ET000144'] || 'Apellido' }}</th>
+                <th>{{ textos['ET000145'] || 'Email' }}</th>
+                <!-- <th>{{ textos['ET000146'] || 'Teléfono' }}</th> -->
+                <th>{{ textos['ET000147'] || 'Oficina' }}</th>
+                <th>{{ textos['ET000148'] || 'Área' }}</th>
+                <th>{{ textos['ET000149'] || 'Puesto' }}</th>
+                <th>{{ textos['ET000150'] || 'Estado' }}</th>
+                <th>{{ textos['ET000000'] || 'Fecha de reporte' }}</th>
+                <th class="actions">{{ textos['ET000169'] || 'Acciones' }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let user of listaUsuariosFiltrados">
+                <td>{{ user.username }}</td>
+                <td>{{ user.name }}</td>
+                <td>{{ user.last_name }}</td>
+                <td>{{ user.email }}</td>
+                <!-- <td>{{ user.cellphone }}</td> -->
+                <td>{{ user.oficina }}</td>
+                <td>{{ user.area }}</td>
+                <td>{{ user.puesto }}</td>
+                <td>{{ user.enabled ? 'Activo' : 'Inhabilitado' }}</td>
+                <td class="text-end">{{ user.fecha_reporte | date:'dd/MM/yyyy':'UTC' }}</td>
+                <td class="actions">
+                    <button class="btn btn-primary btn-sm p-1 me-1" (click)="abrirModalEditar(user)" title="Editar">
+                        <i class="bi bi-pencil"></i>
+                    </button>
+                    <!--button class="btn btn-danger btn-sm p-1 me-1" (click)="abrirModalEliminar(user)" title="Eliminar">
+                        <i class="bi bi-trash"></i>
+                    </button-->
+                    <button class="btn btn-primary btn-sm p-1" (click)="abrirModalRoles(user)" title="Roles">
+                        <i class="bi bi-person"></i>
+                    </button>
+                </td>
+            </tr>
+
+            <tr *ngIf="listaUsuariosFiltrados.length === 0">
+                <td colspan="10" class="text-center">{{ textos['ET000000'] || 'No hay usuarios registrados.' }}</td>
+            </tr>
+        </tbody>
+    </table>
+    </div>
+
+    <!-- Paginación -->
+    <nav *ngIf="totalPaginas > 1">
+        <ul class="pagination justify-content-center">
+            <li class="page-item" [class.disabled]="paginaActual === 1">
+                <a class="page-link" (click)="cambiarPagina(paginaActual - 1)">Anterior</a>
+            </li>
+
+            <li class="page-item" *ngFor="let p of [].constructor(totalPaginas); let i = index"
+                [class.active]="paginaActual === i + 1">
+                <a class="page-link" (click)="cambiarPagina(i + 1)">{{ i + 1 }}</a>
+            </li>
+
+            <li class="page-item" [class.disabled]="paginaActual === totalPaginas">
+                <a class="page-link" (click)="cambiarPagina(paginaActual + 1)">Siguiente</a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Modal Registrar/Editar -->
+    <div class="modal fade" id="modalUsuario" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog" style="max-width: 600px; margin-top: 90px;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        {{ esEdicion ? (textos['ET000167'] || 'Modificar Usuario') : (textos['ET000174'] || 'Registrar
+                        Usuario') }}
+                    </h5>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div *ngIf="mensajeExito" class="alert alert-success mt-3 text-center">
+                    {{ mensajeExito }}
+                </div>
+
+                <div *ngIf="errorMensaje" class="alert alert-danger mt-3 text-center">
+                    {{ errorMensaje }}
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="row mb-3">
+                            <div class="col-md-4">
+                                <label class="form-label">{{ textos['ET000176'] || 'Usuario' }}</label>
+                                <input type="text" class="form-control" [(ngModel)]="formUsuario.username"
+                                    name="username" [readonly]="esEdicion" />
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">{{ textos['ET000177'] || 'Nombre' }}</label>
+                                <input type="text" class="form-control" [(ngModel)]="formUsuario.name" name="name" />
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">{{ textos['ET000178'] || 'Apellido' }}</label>
+                                <input type="text" class="form-control" [(ngModel)]="formUsuario.last_name"
+                                    name="last_name" />
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col">
+                                <label class="form-label">{{ textos['ET000179'] || 'Email' }} </label>
+                                <input type="email" class="form-control" [(ngModel)]="formUsuario.email" name="email" />
+                            </div>
+
+                            <div class="col">
+                                <label class="form-label">{{ textos['ET000180'] || 'Teléfono' }} </label>
+                                <input type="text" class="form-control" [(ngModel)]="formUsuario.cellphone"
+                                    name="cellphone" />
+                            </div>
+
+                            <!-- <div class="col">
+                                <label class="form-label">
+                                    {{ textos['ET000181'] || 'Contraseña' }} <span *ngIf="esEdicion"> {{
+                                        textos['ET000000'] || '(opcional)' }}</span>
+                                </label>
+                                <input type="password" class="form-control" [(ngModel)]="formUsuario.password"
+                                    name="password" />
+                            </div> -->
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col">
+                                <label class="form-label">{{ textos['ET000182'] || 'Oficina' }} </label>
+                                <select class="form-select" [(ngModel)]="formUsuario.oficina" name="oficina">
+                                    <option *ngFor="let o of listaOficinas" [value]="o.id">{{ o.nombre }}</option>
+                                </select>
+                            </div>
+
+                            <div class="col">
+                                <label class="form-label">{{ textos['ET000183'] || 'Área' }} </label>
+                                <select class="form-select" [(ngModel)]="formUsuario.area" name="area">
+                                    <option *ngFor="let a of listaAreas" [value]="a.id">{{ a.nombre }}</option>
+                                </select>
+                            </div>
+
+                            <div class="col">
+                                <label class="form-label">{{ textos['ET000184'] || 'Puesto' }}</label>
+                                <div class="input-group">
+                                    <input type="text" class="form-control" [value]="puestoNombre" readonly
+                                        (click)="abrirModalPuesto()" />
+                                    <button type="button" class="btn btn-outline-secondary"
+                                        (click)="abrirModalPuesto()">
+                                        <i class="bi bi-search"></i>
+                                    </button>
+                                </div>
+                                <input type="hidden" [value]="puestoId" name="puesto" />
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col">
+                                <label class="form-label">{{ textos['ET000185'] || 'Estado' }}</label>
+                                <select class="form-select" [(ngModel)]="formUsuario.enabled" name="enabled">
+                                    <option [ngValue]="true">{{ textos['ET000186'] || 'Activo' }}</option>
+                                    <option [ngValue]="false">{{ textos['ET000187'] || 'Inhabilitado' }}</option>
+                                </select>
+                            </div>
+
+                            <div class="col">
+                                <label class="form-label">{{ textos['ET000188'] || 'Fecha Inicio Reporte' }}</label>
+                                <div class="input-group">
+                                    <input class="form-control" placeholder="Seleccionar fecha" name="fecha_reporte"
+                                        [(ngModel)]="formUsuario.fecha_reporte" ngbDatepicker #f="ngbDatepicker"
+                                        [markDisabled]="deshabilitarFinesSemana" readonly (click)="f.toggle()">
+                                    <button class="btn btn-outline-secondary" type="button" (click)="f.toggle()">
+                                        <i class="bi bi-calendar-event"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+
+                    <div class="text-center mt-3">
+                        <button class="btn btn-morado mx-auto" style="width: 50%;" (click)="guardarUsuario()">
+                            {{ esEdicion ? (textos['ET000189'] || 'Actualizar') : (textos['ET000168'] || 'Registrar') }}
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Puesto -->
+    <div class="modal fade" id="modalPuesto" tabindex="-1" aria-labelledby="modalPuestoLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalPuestoLabel">{{ textos['ET000184'] || 'Puesto' }}</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Input filtro -->
+                    <input type="text" class="form-control mb-2"
+                        placeholder="{{ textos['ET000032'] || 'Filtrar puesto...' }}" [(ngModel)]="filtroPuesto"
+                        (input)="buscarPuestos(true)" />
+
+                    <!-- Mensaje cuando no hay resultados -->
+                    <div *ngIf="listaPuestosFiltrada.length === 0" class="text-center text-muted">
+                        {{ textos['ET000033'] || 'No se encontraron puestos.' }}
+                    </div>
+
+                    <!-- Lista de puestos paginada -->
+                    <ul class="list-group mb-2">
+                        <li *ngFor="let puesto of puestosPaginados" class="list-group-item"
+                            [class.active]="puesto.atr_IdPuesto === puestoSeleccionadoId"
+                            (click)="puestoSeleccionadoId = puesto.atr_IdPuesto" (dblclick)="seleccionarPuesto()"
+                            style="cursor: pointer;">
+                            {{ puesto.atr_Descripcion }}
+                        </li>
+                    </ul>
+
+                    <!-- Paginación -->
+                    <nav *ngIf="totalPaginasPuestos > 1" aria-label="Paginación puestos">
+                        <ul class="pagination justify-content-center mb-0">
+                            <li class="page-item" [class.disabled]="paginaPuestos === 1">
+                                <button class="page-link" (click)="cambiarPaginaPuesto(paginaPuestos - 1)">«</button>
+                            </li>
+                            <li class="page-item disabled">
+                                <span class="page-link">{{ paginaPuestos }} / {{ totalPaginasPuestos }}</span>
+                            </li>
+                            <li class="page-item" [class.disabled]="paginaPuestos === totalPaginasPuestos">
+                                <button class="page-link" (click)="cambiarPaginaPuesto(paginaPuestos + 1)">»</button>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-morado mx-auto"
+                        (click)="seleccionarPuesto()">Seleccionar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalEliminarUsuario" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog" style="max-width: 400px; margin-top: 105px;">
+            <div class="modal-content">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title">{{ textos['ET000190'] || 'Confirmar eliminación' }} </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div *ngIf="mensajeExito" class="alert alert-success mt-3 text-center">
+                    {{ mensajeExito }}
+                </div>
+
+                <div *ngIf="errorMensaje" class="alert alert-danger mt-3 text-center">
+                    {{ errorMensaje }}
+                </div>
+
+                <div class="modal-body text-center">
+                    <p>{{ textos['ET000191'] || '¿Seguro que deseas eliminar el usuario' }}
+                        <strong>{{usuarioSeleccionado?.username }}</strong>?
+                    </p>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <button class="btn btn-danger" (click)="eliminarUsuario()">{{ textos['ET000192'] || 'Eliminar'}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalRoles" tabindex="-1" aria-labelledby="modalRolesLabel" aria-hidden="true">
+        <div class="modal-dialog" style="max-width: 400px; margin-top: 125px;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalRolesLabel">Roles de {{ usuarioSeleccionado?.username }}</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div *ngIf="mensajeExito" class="alert alert-success mt-3 text-center">
+                    {{ mensajeExito }}
+                </div>
+
+                <div *ngIf="errorMensaje" class="alert alert-danger mt-3 text-center">
+                    {{ errorMensaje }}
+                </div>
+                <div class="modal-body">
+                    <div *ngFor="let rol of todosRoles" class="form-check">
+                        <input type="checkbox" class="form-check-input" [checked]="rolesSeleccionados.has(rol.atr_Rol)"
+                            (change)="toggleRol(rol.atr_Rol)">
+                        <label class="form-check-label">{{ rol.atr_Descripcion }}</label>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <button type="button" class="btn btn-morado" (click)="guardarRoles()">Guardar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalCerrarSesion" tabindex="-1" aria-labelledby="modalCerrarSesionLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalCerrarSesionLabel">{{ textos['ET000170'] || '¿Desea cerrar sesión?'}}</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    {{ textos['ET000171'] || 'Se cerrará la sesión actual y volverá al inicio de sesión.'}}
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ textos['ET000172'] || 'Cancelar'}}</button>
+                    <button type="button" class="btn btn-danger" (click)="cerrarSesion()">{{ textos['ET000173'] || 'Cerrar sesión'}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

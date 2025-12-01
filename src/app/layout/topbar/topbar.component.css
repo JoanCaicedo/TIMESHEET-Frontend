@@ -1,0 +1,22 @@
+.top-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background-color: #fafafa;
+  color: #333;
+  font-weight: 600;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  padding: 10px 20px;
+  gap: 12px;
+  z-index: 1060;
+  border-bottom: 1px solid #ddd;
+}
+
+.logo {
+  height: 36px;
+  width: auto;
+}

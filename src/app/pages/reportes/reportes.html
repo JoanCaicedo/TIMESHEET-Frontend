@@ -1,0 +1,331 @@
+<!-- timesheet.html -->
+<!--nav class="top-navbar d-flex justify-content-between align-items-center">
+  <img src="assets/images/qintess-logo.png" class="logo" alt="Logo Qintess" />
+
+  <div class="dropdown">
+    <button class="btn btn-light dropdown-toggle d-flex align-items-center" type="button" id="dropdownIdioma"
+            data-bs-toggle="dropdown" aria-expanded="false" style="gap: 6px;">
+      <img id="flag-icon" [src]="'https://flagcdn.com/w20/' + mapIdiomasDisplay[idiomaActual].bandera + '.png'"
+           alt="{{ mapIdiomasDisplay[idiomaActual].codigo }}" />
+      <span id="lang-code">{{ mapIdiomasDisplay[idiomaActual].codigo }}</span>
+    </button>
+
+    <ul class="dropdown-menu dropdown-menu-end">
+      <li>
+        <button type="button" class="dropdown-item" (click)="cambiarIdioma('ES')">
+          <img src="https://flagcdn.com/w20/cr.png" alt="ES" /> Español
+        </button>
+      </li>
+      <li>
+        <button type="button" class="dropdown-item" (click)="cambiarIdioma('EN')">
+          <img src="https://flagcdn.com/w20/us.png" alt="EN" /> English
+        </button>
+      </li>
+      <li>
+        <button type="button" class="dropdown-item" (click)="cambiarIdioma('PT')">
+          <img src="https://flagcdn.com/w20/br.png" alt="PT" /> Português
+        </button>
+      </li>
+    </ul>
+  </div>
+</nav-->
+
+<!--div class="sidebar">
+  <div class="sidebar-info mb-3 px-3">
+    <div><strong style="margin: 37px;">Timesheet Web</strong></div>
+    <hr class="sidebar-separator" />
+    <p><strong>{{ textos['ET000085'] || 'Oficina'}}:</strong> {{ oficinaNombre }}</p>
+    <p><strong>{{ textos['ET000086'] || 'Empleado' }}:</strong> {{ empleadoNombre }}</p>
+    <p><strong>{{ textos['ET000087'] || 'Puesto' }}:</strong> {{ puestoNombre }}</p>
+    <p><strong>{{ textos['ET000088'] || 'Línea de Negocio'}}:</strong> {{ areaNombre }}</p>
+    <br />
+    <p><strong>{{ textos['ET000089'] || 'Período'}}:</strong> {{ periodoActual }}</p>
+  </div>
+
+  <nav class="nav flex-column">
+    <a class="nav-link" data-bs-toggle="collapse" href="#capturaMenu"
+       *ngIf="auth.tienePermiso('registrar_tiempo')">{{
+      textos['ET000090'] || 'Registro de tiempo' }} ▾</a>
+    <div class="collapse ms-3" id="capturaMenu">
+      <a class="nav-link" href="/timesheet">{{ textos['ET000091'] || 'Ingresar tiempo' }}</a>
+    </div>
+    <hr class="sidebar-separator" *ngIf="auth.tienePermiso('ver_reportes')" />
+    <a class="nav-link" data-bs-toggle="collapse" href="#reportesMenu" *ngIf="auth.tienePermiso('ver_reportes')">{{
+      textos['ET000092'] || 'Reportes' }} ▾</a>
+    <div class="collapse ms-3" id="reportesMenu" *ngIf="auth.tienePermiso('ver_reportes')">
+      <a class="nav-link" href="/reportes/fecha">
+        {{ textos['ET000102'] || 'Por Fecha' }}
+      </a>
+      <a class="nav-link" href="/reportes/cliente">
+        {{ textos['ET000101'] || 'Por Cliente' }}
+      </a>
+      <a class="nav-link" href="/reportes/consultor"
+         *ngIf="auth.tienePermiso('ver_reporte_consultores')">
+        {{ textos['ET000199'] || 'Por Consultor' }}
+      </a>
+      <a class="nav-link" href="/reportes/aprobadores"
+         *ngIf="auth.tienePermiso('ver_reporte_consultores')">
+        {{ textos['ET000300'] || 'Por Aprobador' }}
+      </a>
+    </div>
+    <hr class="sidebar-separator" *ngIf="auth.tienePermiso('aprobar_registros')">
+    <a class="nav-link" data-bs-toggle="collapse" href="#aprobacionMenu"
+       *ngIf="auth.tienePermiso('aprobar_registros')">{{
+      textos['ET000094'] || 'Aprobaciones' }} ▾</a>
+    <div class="collapse ms-3" id="aprobacionMenu">
+      <a class="nav-link" href="/aprobacion">{{ textos['ET000095'] || 'Revisar' }}</a>
+    </div>
+    <hr class="sidebar-separator" *ngIf="auth.tienePermiso('realizar_mantenimientos')">
+    <a class="nav-link" data-bs-toggle="collapse" href="#mantenimientoMenu"
+       *ngIf="auth.tienePermiso('realizar_mantenimientos')">{{ textos['ET000200'] || 'Mantenimientos' }} ▾</a>
+    <div class="collapse ms-3" id="mantenimientoMenu">
+      <a class="nav-link" href="/usuarios">{{ textos['ET000201'] || 'Usuarios' }}</a>
+    </div>
+    <hr class="sidebar-separator" *ngIf="auth.tienePermiso('registrar_tiempo')">
+    <a class="nav-link salir-link" data-bs-toggle="modal" data-bs-target="#modalCerrarSesion">
+      {{ textos['ET000099'] || 'Cerrar sesión' }} ⏻
+    </a>
+  </nav>
+</div-->
+
+<div class="main">
+
+  <div class="filtro-reportes">
+    <mat-form-field appearance="outline" *ngIf="tipoReporte === 'consultor' || tipoReporte === 'aprobador'">
+      <mat-select [(ngModel)]="proyectoaAFiltrar" [ngModelOptions]="{standalone: true}" name="proyectoaAFiltrar"
+                  multiple placeholder="Seleccione el proyecto." class="custom-input"
+                  (selectionChange)="onProyectoSeleccionado()">
+        <mat-option *ngFor="let proyecto of listaProyectos" [value]="proyecto.fd_id_proyecto">
+          {{ proyecto.fd_conocido }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <!-- FILTRO DE USUARIOS -->
+    <mat-form-field appearance="outline" *ngIf="(listaUsuarios.length > 0) && (tipoReporte === 'consultor' || tipoReporte === 'aprobador')">
+      <mat-select [(ngModel)]="usuariosAFiltrar" [ngModelOptions]="{standalone: true}" name="usuariosAFiltrar"
+                  multiple placeholder="Seleccione un usuario." class="custom-input"
+                  (openedChange)="onUsuariosPanel($event)" (selectionChange)="onUsuarioSeleccionado()">
+
+        <!-- Buscador con lupa -->
+        <mat-option class="search-option" (click)="$event.stopPropagation()">
+          <mat-icon class="search-icon" inline>search</mat-icon>
+          <input #usuarioSearchInput class="search-input" type="text" placeholder="Buscar usuario..."
+                 [(ngModel)]="usuariosFiltroTexto" (click)="$event.stopPropagation()" />
+        </mat-option>
+
+        <!-- Opciones filtradas -->
+        <mat-option *ngFor="let usuario of usuariosFiltrados" [value]="usuario.username"
+                    (onSelectionChange)="refocusSearch($event)">
+          {{ usuario.name }} {{ usuario.lastName }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <!-- FILTRO DE CLIENTES -->
+    <mat-form-field appearance="outline" *ngIf="tipoReporte=='consultor'">
+      <mat-select [(ngModel)]="clientesAFiltrar" [ngModelOptions]="{standalone: true}" name="clientesAFiltrar"
+                  multiple placeholder="Seleccione un cliente." class="custom-input"
+                  (selectionChange)="onClienteSeleccionado()">
+
+        <mat-option value="OFICINAS">Oficinas</mat-option>
+
+        <mat-option *ngFor="let cliente of listaClientes" [value]="cliente.atr_IdCliente">
+          {{ cliente.atr_Descripcion }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <!-- FILTRO DE PERIODOS -->
+    <mat-form-field *ngIf="tipoReporte=='consultor' && listaPeriodos?.length > 0">
+      <mat-select [(ngModel)]="periodosAFiltrar" multiple (selectionChange)="onPeriodoSeleccionado()">
+        <mat-option *ngFor="let p of listaPeriodos" [value]="p.fd_id_periodo">{{ p.fd_descripcion }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <button (click)="descargar('excel')">{{ textos['ET000068'] || 'Descargar Excel' }}</button>
+    <button (click)="descargar('pdf')">{{ textos['ET000069'] || 'Descargar PDF' }}</button>
+  </div>
+
+  <!-- Reporte Por Cliente -->
+  <table *ngIf="(listaReportes.length > 0) && (this.tipoReporte=='cliente')">
+    <thead>
+    <tr>
+      <th>{{ textos['ET000202'] || 'Cliente' }}</th>
+      <th>{{ textos['ET000204'] || 'Línea de Negocio' }}</th>
+      <th>{{ textos['ET000206'] || 'Horas' }}</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let r of listaReportes">
+      <td>{{ r.atr_descripcion }}</td>
+      <td>{{ r.atr_area }}</td>
+      <td class="text-right">{{ r.atr_horas }}</td>
+    </tr>
+    </tbody>
+  </table>
+
+  <!-- Reporte Por Fecha -->
+  <table *ngIf="(listaReportes.length > 0) && (this.tipoReporte=='fecha')">
+    <thead>
+    <tr>
+      <th>{{ textos['ET000202'] || 'Cliente' }}</th>
+      <th>{{ textos['ET000203'] || 'Proyecto' }}</th>
+      <th>{{ textos['ET000204'] || 'Línea de Negocio' }}</th>
+      <th>{{ textos['ET000205'] || 'Fecha' }}</th>
+      <th>{{ textos['ET000206'] || 'Horas' }}</th>
+      <th>{{ textos['ET000207'] || 'Descripción' }}</th>
+      <th>{{ textos['ET000208'] || 'Tipo' }}</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let r of listaReportes">
+      <td>{{ r.atr_cliente ? r.atr_cliente : 'No aplica' }}</td>
+      <td>{{ r.atr_proyecto }}</td>
+      <td>{{ r.atr_area }}</td>
+      <td class="text-end">{{ r.atr_fecha ? (r.atr_fecha | date:'dd-MM-yyyy') : '' }}</td>
+      <td class="text-end">{{ r.atr_horas }}</td>
+      <td>{{ r.atr_descripcion }}</td>
+      <td>{{ r.atr_tipo === 'F' ? 'Facturable' : (r.atr_tipo === 'N' ? 'No Facturable' : 'No aplica') }}</td>
+    </tr>
+    </tbody>
+  </table>
+
+  <!-- Reporte Por Consultor -->
+  <table *ngIf="(listaReportes.length > 0) && (this.tipoReporte=='consultor')">
+    <thead>
+    <tr>
+      <th>{{ textos['ET000202'] || 'Cliente' }}</th>
+      <th>{{ textos['ET000203'] || 'Proyecto' }} </th>
+      <th>{{ textos['ET000209'] || 'Demanda' }} </th>
+      <th>{{ textos['ET000210'] || 'Consultor' }} </th>
+      <th>{{ textos['ET000206'] || 'Horas' }} </th>
+      <th>{{ textos['ET000211'] || 'Porcentaje' }} </th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let r of listaReportes">
+      <td>{{ r.atr_cliente ? r.atr_cliente : 'No aplica' }}</td>
+      <td>{{ r.atr_proyecto }}</td>
+      <td class="text-end">{{ r.atr_ceco }}</td>
+      <td>{{ r.atr_usuario }}</td>
+      <td class="text-end">{{ r.atr_horas }}</td>
+      <td class="text-end">{{ r.atr_porcentaje }}</td>
+    </tr>
+    </tbody>
+  </table>
+
+  <!-- Reporte Por Aprobador -->
+  <table *ngIf="(listaReportes.length > 0) && (this.tipoReporte=='aprobador')">
+    <thead>
+    <tr>
+      <th>{{ textos['ET000300'] || 'Correo' }}</th>
+      <th>{{ textos['ET000210'] || 'Consultor' }}</th>
+      <th>{{ textos['ET000300'] || 'Proyecto' }} </th>
+      <th>{{ textos['ET000300'] || 'Pendientes de aprobar' }} </th>
+      <th class="actions">{{ textos['ET000110'] || 'Acciones' }}</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let r of listaReportes">
+      <td>{{ r.atr_usuario }}</td>
+      <td>{{ r.atr_nombreCompleto ? r.atr_nombreCompleto : 'No aplica' }}</td>
+      <td>{{ r.atr_proyecto }}</td>
+      <td>{{ r.atr_totalPendientes }}</td>
+      <td class="actions">
+        <button class="btn btn-primary btn-sm p-1" (click)="abrirDetalle(r)">
+          <i class="bi bi-search"></i>
+        </button>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+
+  <!-- Modal Detalle Aprobador -->
+  <div class="modal fade" id="modalDetalleAprobador" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">
+            {{ textos['ET000110'] || 'Detalle' }} — {{ detalleTitulo || (textos['ET000300'] || 'Aprobador') }}
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+
+        <div class="modal-body">
+          <div *ngIf="detalleCargando" class="d-flex align-items-center gap-2">
+            <div class="spinner-border spinner-border-sm" role="status"></div>
+            <span>Cargando...</span>
+          </div>
+
+          <div *ngIf="!detalleCargando && (!detalleAprobador || !detalleAprobador.length)" class="text-muted">
+            No hay registros pendientes para este aprobador con los filtros actuales.
+          </div>
+
+          <div class="table-responsive" *ngIf="!detalleCargando && detalleAprobador?.length">
+            <table class="table table-sm align-middle">
+              <thead>
+              <tr>
+                <th>Proyecto</th>
+                <th>Área</th>
+                <th>Oficina</th>
+                <th>Usuario</th>
+                <th>Periodo</th>
+                <th>Fecha</th>
+                <th class="text-end">Horas</th>
+                <th class="text-end">Gastos</th>
+                <th>Descripción</th>
+                <th class="text-center">Nivel</th>
+                <!--th>TS</th>
+                <th>Cons.</th-->
+              </tr>
+              </thead>
+              <tbody>
+              <tr *ngFor="let d of detalleAprobador">
+                <td>{{ d.proyecto }}</td>
+                <td>{{ d.area }}</td>
+                <td>{{ d.oficina }}</td>
+                <td>{{ d.nombreCompletoUsuario }} ({{ d.usernameUsuario }})</td>
+                <td>{{ d.periodoDescripcion || d.periodo || '-' }}</td>
+                <td>{{ d.fechaReporte | date:'yyyy-MM-dd' }}</td>
+                <td class="text-end">{{ d.horas }}</td>
+                <td class="text-end">{{ d.gastos | number:'1.2-2' }}</td>
+                <td>{{ d.descripcion }}</td>
+                <td class="text-center">{{ d.nivelAprobacion ?? '-' }}</td>
+                <!--td>{{ d.idTimesheet }}</td>
+                <td>{{ d.consecutivo ?? '-' }}</td-->
+              </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            {{ textos['ET000100'] || 'Cerrar' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Cerrar Sesión -->
+  <div class="modal fade" id="modalCerrarSesion" tabindex="-1" aria-labelledby="modalCerrarSesionLabel"
+       aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalCerrarSesionLabel">{{ textos['ET000097'] || '¿Desea cerrar sesión?' }}</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          {{ textos['ET000098'] || 'Se cerrará la sesión actual y volverá al inicio de sesión.' }}
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ textos['ET000100'] || 'Cancelar' }} </button>
+          <button type="button" class="btn btn-danger" (click)="cerrarSesion()">{{ textos['ET000096'] || 'Cerrar sesión' }}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

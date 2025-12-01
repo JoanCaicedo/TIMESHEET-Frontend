@@ -1,0 +1,105 @@
+body {
+  background-color: #f4f5f7;
+  font-family: 'Segoe UI', sans-serif;       
+}
+
+
+.login-card {
+  max-width: 450px;
+  min-height: 100px;
+  margin: 80px auto;
+  padding: 30px 40px;
+  background-color: white;
+  border-radius: 8px;
+  border: 2px solid #6800FF;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+  position: relative;
+  width: auto; 
+}
+
+.logo {
+  height: 90px;
+  display: block;
+  margin: 0 auto 20px;
+}
+
+.login-card .form-control {
+  border: 1px solid #6800FF;
+  box-shadow: none;
+}
+
+.form-label {
+  font-weight: 600;
+  color: #6800FF;
+}
+
+.eye-icon {
+  position: absolute;
+  right: 10px;
+  top: 38px;
+  cursor: pointer;
+  color: #666;
+}
+
+.btn-primary {
+  background-color: #6800FF;
+  border-color: #6800FF;
+  font-weight: bold;
+}
+
+.btn-primary:hover {
+  background-color: #ff00ac;
+  border-color: #ff00ac;
+}
+
+.btn-microsoft {
+  background-color: #ffffff;
+  border: 1px solid #6800FF;
+  color: #6800FF;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 8px 12px;
+  align-self: center;
+  margin: 0 auto; 
+}
+
+.btn-microsoft:hover {
+  background-color: #6800FF;
+  color: #ffffff;
+}
+
+.btn-microsoft img {
+  height: 18px;
+}
+
+.dropdown {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.dropdown-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#titulo {
+  color: #6800FF;    
+  font-weight: bold;  
+}
+
+.login-background {
+  height: 100vh; /* ocupa toda la pantalla */
+  display: flex;
+  justify-content: left;
+  align-items: center;
+  background-image: url('/assets/images/Qintess.png');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: 10% left; /* mueve la imagen hacia la izquierda */
+}
+

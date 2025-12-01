@@ -1,0 +1,63 @@
+/* shell-layout.component.css */
+.app-shell {
+  display: grid;
+  grid-template-columns: 280px 1fr; /* ancho del sidebar */
+  min-height: 100vh;
+}
+.app-main {
+  padding: 16px;
+}
+:host {
+  display: block;
+}
+
+/* ====== Top navbar global ====== */
+.top-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background-color: #fafafa;
+  color: #333;
+  font-weight: 600;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  padding: 10px 20px;
+  gap: 12px;
+  z-index: 1060;
+  border-bottom: 1px solid #ddd; /* mejor border-bottom que right */
+}
+
+/* ====== Sidebar (tu componente ya lo trae fixed) ====== */
+/* Si tu <ts-sidebar> ya aplica .sidebar fixed/width, no hace falta repetir aquí. */
+
+/* ====== Área de contenido ====== */
+/* Empuja por sidebar y topbar: */
+/* ====== Área de contenido ====== */
+.content {
+  margin-left: 240px;           /* 220px del sidebar + 20px de respiro (como tenías antes) */
+  padding: 90px 24px 30px 24px; /* 60 topbar + 30 de separación = 90; izquierda/derecha más finos */
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+
+/* ====== APAGAR “main” y “top-navbar” heredados de cada página ======
+   Muchas pantallas tenían su propia .main o .top-navbar.
+   Aquí neutralizamos para que NO dupliquen espacios. */
+
+.content :where(.main) {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.content :where(.top-navbar) {
+  display: none !important;
+}
+
+/* Si alguna página mete contenedor raíz con margin-top grande, lo neutralizamos */
+.content > * {
+  margin-top: 0 !important;
+}
